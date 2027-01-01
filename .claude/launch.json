@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev-api",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set PF_LOCAL=1&& set PF_HTTPS=0&& set PF_DATA=.check/dev&& set PF_ORIGIN=http://127.0.0.1:5173&& .venv\\Scripts\\python.exe -m uvicorn backend.main:app --port 8077"],
+      "port": 8077
+    },
+    {
+      "name": "dev-ui",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--port", "5173", "--strictPort"],
+      "port": 5173,
+      "url": "http://127.0.0.1:5173"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+The Future of AI
+en-US
+0
+Technology
+What happens when the tools we build start helping us decide what to build next? Today, we're looking at the future of artificial intelligence through the eyes of the people using it.
+[BREATH]
+Imagine a sound engineer sitting in a small recording studio. She has a great interview, but a bus drove past the window halfway through the most important answer. Ten years ago, she might have had to ask the guest to come back.
+Today she can separate a voice from the sound of traffic and listen to the two tracks side by side. The computer offers a first pass. She still decides how much of the street belongs in the story.
+[PAUSE 2s]
+That small decision tells us something important about artificial intelligence. A system can learn to recognize a sound without knowing what that sound means to the listener.
+What if the interview is about the neighborhood losing its last bus route? Suddenly the sound of the bus is the point of the entire recording.
+[EMPHASIS] Context changes everything.
+We can ask the same question in classrooms, design studios and newsrooms. Which parts of our work should we hand over to a model? And where do we need someone who understands the people on the other side of the microphone?
+The next time you try a new tool, start with a task you know well. Keep the original, compare the results, and pay close attention to what disappears.
+[SMILE]
+Thanks for listening. Next week, we'll visit a classroom where students are designing their own experiments with AI.

@@ -1,0 +1,11 @@
+Building an API بالعربي
+mul
+2
+Developer
+أهلًا بكم في هذا العرض التقني. سنبني اليوم واجهة API بسيطة باستخدام Python و FastAPI.
+[غير الشريحة]
+First, open the project folder and start the development server.
+بعد ذلك نرسل طلب GET إلى المسار /api/health ونتحقق من أن رمز الاستجابة هو ٢٠٠.
+[توقف 2ث]
+What happens when the connection drops? نحتاج إلى رسالة واضحة تخبر المستخدم بما حدث وتتيح له المحاولة مرة أخرى.
+سنراجع الآن شكل البيانات بصيغة JSON ثم نكتب اختبارًا بسيطًا باستخدام pytest.

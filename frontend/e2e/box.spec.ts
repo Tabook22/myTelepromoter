@@ -1,0 +1,48 @@
+import {test,expect,type Page} from '@playwright/test'
+for(const [name,width,height] of [['wide',1280,720],['phone',390,844]] as const)test('script box moves, resizes, restyles, hides and is remembered: '+name,async({page})=>{
+ const paper=name==='wide'?'#ffffff':'#fff4d6'
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
+ await page.addInitScript(()=>{navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('canvas');c.width=1280;c.height=720;const p=c.getContext('2d')!;setInterval(()=>{const g=p.createLinearGradient(0,0,1280,720);g.addColorStop(0,'#345');g.addColorStop(1,'#a86');p.fillStyle=g;p.fillRect(0,0,1280,720)},40);return c.captureStream(25)}})
+ await page.setViewportSize({width,height});await page.goto('/')
+ const open=()=>page.locator('.card').first().getByTitle('Record video',{exact:true}).click()
+ await open()
+ const box=page.locator('.textBox'),at=async()=>(await box.boundingBox())!
+ const pull=async(target:ReturnType<Page['locator']>,dx:number,dy:number)=>{const b=(await target.boundingBox())!,x=b.x+b.width/2,y=b.y+b.height/2;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+dx,y+dy,{steps:5});await page.mouse.up()}
+ await expect(page.locator('.boxFrame')).toBeVisible()
+ await page.screenshot({path:'../.check/box-'+name+'-1.png'})
+ const a=await at()
+ await pull(page.locator('.corner.se'),-width*.2,-height*.1)
+ const b=await at()
+ expect(b.x).toBeCloseTo(a.x,0);expect(b.width).toBeCloseTo(a.width-width*.2,0);expect(b.height).toBeCloseTo(a.height-height*.1,0)
+ await pull(page.getByTitle('Drag to move the text'),width*.1,height*.15)
+ const c=await at()
+ expect(c.x).toBeCloseTo(b.x+width*.1,0);expect(c.y).toBeCloseTo(b.y+height*.15,0);expect(c.width).toBeCloseTo(b.width,0)
+ // The line being read stays inside however small the box is
+ const lit=(await page.locator('.lit').first().boundingBox())!
+ expect(lit.y).toBeGreaterThanOrEqual(c.y-1);expect(lit.y+lit.height).toBeLessThanOrEqual(c.y+c.height+1)
+ await page.getByTitle('Text style').click()
+ await page.getByLabel('Background color').fill(paper)
+ await page.getByLabel('Text color',{exact:true}).fill('#112233')
+ await page.getByLabel(/Background strength/).fill('90')
+ await page.getByLabel(/^Font size/).fill('24')
+ await page.locator('.sheet select').selectOption('Amiri')
+ await page.screenshot({path:'../.check/box-'+name+'-2.png'})
+ await page.getByTitle('Close',{exact:true}).click()
+ await expect(page.locator('.script')).toHaveCSS('font-size','24px')
+ await expect(page.locator('.script')).toHaveCSS('font-family',/Amiri/)
+ await page.getByTitle('Minimize text').click()
+ await expect(page.locator('.script')).toHaveCount(0)
+ await page.screenshot({path:'../.check/box-'+name+'-3.png'})
+ await page.getByText('Show text').click()
+ await expect(page.locator('.script')).toBeVisible()
+ // Saved on its own, even when the tab is simply closed
+ await expect.poll(()=>page.evaluate(()=>fetch('/api/settings').then(r=>r.json()).then(x=>x.video?.back))).toBe(paper)
+ await page.reload();await open()
+ const d=await at();expect(d.x).toBeCloseTo(c.x,0);expect(d.width).toBeCloseTo(c.width,0)
+ await page.getByTitle('Text style').click()
+ await page.getByText('Thin strip').click();await page.getByTitle('Close',{exact:true}).click()
+ await page.screenshot({path:'../.check/box-'+name+'-4.png'})
+ expect((await at()).height).toBeLessThan(height*.2)
+ await expect(page.getByTitle('Text prompter: text only')).toBeEnabled()
+ expect(errors).toEqual([])
+})

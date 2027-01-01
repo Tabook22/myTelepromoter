@@ -1,0 +1,16 @@
+[project]
+name = "promptflow-studio"
+version = "1.0.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+ "fastapi>=0.115", "uvicorn[standard]>=0.34", "sqlalchemy>=2.0", "alembic>=1.15",
+ "python-multipart", "python-dotenv", "cryptography>=44", "argon2-cffi", "httpx>=0.28",
+ "python-docx", "pypdf", "beautifulsoup4", "markdown", "fpdf2", "uharfbuzz", "defusedxml"
+]
+[project.optional-dependencies]
+speech = ["faster-whisper>=1.1"]
+[dependency-groups]
+dev = ["pytest>=8","ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
